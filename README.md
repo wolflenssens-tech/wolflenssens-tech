@@ -32,4 +32,4 @@ I publish new models all the time. [See the newest ones on Hugging Face](https:/
 
 A robot arm that automates loading at Greencycl. I made it during my internship at RoboHouse. The camera finds an object and works out how to grasp it. The robot then picks it up and drops it.
 
-<a href="https://github.com/wolflenssens-tech/Greencycl_robohouse"><img src="assets/greencycl.svg" alt="Four steps: a RealSense camera looks, YOLO detects the objects, the software finds position, height and angle, and a UR5e picks the object" width="100%"></a>
+<a href="https://github.com/wolflenssens-tech/Greencycl_robohouse"><img src="assets/greencycl-process.svg" alt="Four steps: a RealSense camera looks, YOLO detects the objects, the software finds position, height and angle, and a UR5e picks the object" width="100%"></a>
