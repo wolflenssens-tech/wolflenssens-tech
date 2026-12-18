@@ -30,6 +30,16 @@ I publish new models all the time. [See the newest ones on Hugging Face](https:/
 
 ### [Greencycl](https://github.com/wolflenssens-tech/Greencycl_robohouse)
 
-A robot arm that automates loading at Greencycl. I made it during my internship at RoboHouse. The camera finds an object and works out how to grasp it. The robot then picks it up and drops it.
+A robot arm that picks up bluewrap, the polypropylene wrapping used in hospitals. Greencycl recycles it and loads its machine by hand. I built this proof of concept during my internship at RoboHouse.
 
-<a href="https://github.com/wolflenssens-tech/Greencycl_robohouse"><img src="assets/greencycl-process.svg" alt="Four steps: a RealSense camera looks, YOLO detects the objects, the software finds position, height and angle, and a UR5e picks the object" width="100%"></a>
+<p align="center">
+  <a href="https://github.com/wolflenssens-tech/Greencycl_robohouse"><img src="assets/greencycl-robot.jpg" alt="A UR5e robot arm grasps a green sheet of bluewrap from the floor, next to a table with two crates" width="100%"></a>
+  <br>
+  <sub>The test setup at RoboHouse.</sub>
+</p>
+
+I trained the vision model on 143 photos that I labelled myself. It looks for a fold the gripper can hold.
+
+<img src="assets/greencycl-steps.jpg" alt="Four steps: a RealSense camera looks, YOLO detects a fold, the software finds position, height and angle, and a UR5e picks up the bluewrap" width="100%">
+
+In its best minute, the robot picked up 8 bluewraps on its own.
