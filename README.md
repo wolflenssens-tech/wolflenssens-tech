@@ -21,9 +21,18 @@ A tutorial for teaching two SO-101 arms to stack blocks together, with three cam
   <sub>One of my demonstrations at double speed: left wrist, top and right wrist camera.</sub>
 </p>
 
-The policy (ACT, SmolVLA or pi0.5) runs on a GPU server. A laptop sends it the images and joint positions and gets the next joint targets back. The advanced part is about improving a policy with DAgger, HIL-SERL and RLT.
+The policy (ACT, SmolVLA or pi0.5) runs on a GPU server. A laptop sends it the images and joint positions and gets the next joint targets back.
 
-<img src="assets/learning-loop.svg" alt="Record, filter, train, run and correct, then train again" width="100%">
+Demonstrations alone only get you so far, so the advanced part is about learning on the robot itself. It has two reinforcement learning methods that I built for a bimanual setup:
+
+| Method | How it learns | What I built for two arms |
+|---|---|---|
+| [HIL-SERL](https://github.com/wolflenssens-tech/Bimanual-imitation-Learning/blob/main/docs/07-hil-serl.md) | A new policy learns by trying on the real robot. A reward classifier looks at the three cameras and decides if the blocks are stacked. I take over with the leader arms when it goes wrong | LeRobot only supports this for one arm. I wrote a version that controls all 12 joints and lets you take over with both leader arms |
+| [RLT](https://github.com/wolflenssens-tech/Bimanual-imitation-Learning/blob/main/docs/08-rlt.md) | A trained SmolVLA stays frozen. A small network on top learns small changes to its movements from a success or fail after every run | My own implementation of the RL Token paper, with corrections from both leader arms. More about it below |
+
+HIL-SERL passes its tests with fake hardware, but I have not finished a training run on the robot yet. RLT already runs on the robot.
+
+There is also a guide for [DAgger](https://github.com/wolflenssens-tech/Bimanual-imitation-Learning/blob/main/docs/06-dagger.md). The policy drives, I correct it when it is about to fail and then I train again with those corrections.
 
 ### [SmolVLA + RLT](https://github.com/wolflenssens-tech/smolvla-RL)
 
