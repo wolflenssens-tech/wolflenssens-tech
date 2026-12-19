@@ -9,7 +9,7 @@
 
 I teach robot arms to do tasks with imitation learning and reinforcement learning. I also build the computer vision that tells a robot where to grasp.
 
-## Open source
+## Open source projects
 
 ### [Bimanual imitation learning](https://github.com/wolflenssens-tech/Bimanual-imitation-Learning)
 
@@ -50,7 +50,7 @@ It runs on my robot, but I have not measured yet if it beats plain SmolVLA.
 
 My trained models and datasets are on Hugging Face. [See the newest models](https://huggingface.co/models?author=wolfL&sort=created).
 
-## For companies
+## Industry projects
 
 ### [Greencycl](https://github.com/wolflenssens-tech/Greencycl_robohouse)
 
