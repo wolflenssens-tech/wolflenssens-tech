@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" alt="Wolf Lenssens, robots that learn from demonstrations, founder of Project Echo" width="100%">
+<img src="assets/banner-blue.svg" alt="Wolf Lenssens, robots that learn from demonstrations, founder of Project Echo" width="100%">
 
 <p align="center">
   <a href="https://huggingface.co/models?author=wolfL&sort=created"><img src="https://img.shields.io/badge/My_newest_models-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="My newest models on Hugging Face"></a>
@@ -34,7 +34,7 @@ Demonstrations alone only get you so far, so the advanced part is about learning
 
 Reinforcement learning on top of a trained SmolVLA. The robot learns from every run it does. I built it for two arms from the paper [RL Token](https://arxiv.org/abs/2604.23073).
 
-<a href="https://github.com/wolflenssens-tech/smolvla-RL"><img src="assets/rlt-how-it-works.svg" alt="SmolVLA turns camera images and joint positions into an RL token and an action chunk. The RL head combines both and changes the chunk by up to 5 degrees per joint before the robot runs it" width="100%"></a>
+<a href="https://github.com/wolflenssens-tech/smolvla-RL"><img src="assets/rlt-diagram.svg" alt="SmolVLA turns camera images and joint positions into an RL token and an action chunk. The RL head combines both and changes the chunk by up to 5 degrees per joint before the robot runs it" width="100%"></a>
 
 SmolVLA is frozen. It looks at the cameras and predicts an action chunk: the joint targets for the next 10 steps. What it sees is also packed into one vector, the RL token. A small network, the RL head, uses both and changes each joint target by at most 5 degrees.
 
@@ -60,6 +60,6 @@ A UR5e robot arm that picks up bluewrap, the polypropylene wrapping used in hosp
 
 A YOLO model looks for a fold the gripper can hold. I trained it on 143 photos that I labelled myself. It draws a rotated box around the fold. The centre of the box and the depth camera give the position. The angle of the box tells the gripper how to turn.
 
-<img src="assets/greencycl-steps.jpg" alt="Four steps: a RealSense camera looks, YOLO detects a fold, the software finds position, height and angle, and a UR5e picks up the bluewrap" width="100%">
+<img src="assets/greencycl-process.jpg" alt="Four steps: a RealSense camera looks, YOLO detects a fold, the software finds position, height and angle, and a UR5e picks up the bluewrap" width="100%">
 
 In its best minute, the robot picked up 8 bluewraps on its own.
