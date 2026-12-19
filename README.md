@@ -39,7 +39,7 @@ It runs on my robot, but I have not measured yet if it beats plain SmolVLA.
 
 ### Models
 
-All my trained models and datasets are on Hugging Face. [See the newest models](https://huggingface.co/models?author=wolfL&sort=created).
+My trained models and datasets are on Hugging Face. [See the newest models](https://huggingface.co/models?author=wolfL&sort=created).
 
 ## For companies
 
