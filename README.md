@@ -7,41 +7,45 @@
   <a href="https://github.com/wolflenssens-tech/smolvla-RL"><img src="https://img.shields.io/badge/SmolVLA_+_RLT-3fb950?style=for-the-badge&logo=github&logoColor=white" alt="SmolVLA + RLT on GitHub"></a>
 </p>
 
-I build robots that learn from people, plus the computer vision they need to see. My open source work comes first on this page, followed by a project I made for a company.
+I work on imitation learning and reinforcement learning for robot manipulation, and on computer vision for grasping.
 
 ## Open source
 
 ### [Bi-manual RL](https://github.com/wolflenssens-tech/Bi-manual-RL)
 
-Two SO-101 arms learn to stack blocks together.
+Imitation learning on two SO-101 arms (12 joints, grippers included) with three RGB cameras at 30 fps. The task is stacking blocks with both arms. Built on [LeRobot](https://github.com/huggingface/lerobot) 0.7.0.
 
 <p align="center">
   <a href="https://github.com/wolflenssens-tech/Bi-manual-RL"><img src="assets/stacking.gif" alt="Two robot arms stack one block on another, seen from the left wrist, top and right wrist cameras" width="100%"></a>
   <br>
-  <sub>One of my training demonstrations at double speed: left wrist, top and right wrist camera.</sub>
+  <sub>A teleoperated demonstration at double speed. Left wrist, top and right wrist camera.</sub>
 </p>
 
-The arms run from a laptop while a remote GPU server does the heavy work. The repository has the configs, scripts and guides to build the same setup.
+The policy (ACT, SmolVLA or pi0.5) runs on a remote GPU server. A laptop streams images and joint positions to it over Zenoh through an SSH tunnel and gets chunks of joint targets back. When the policy fails, I take over with the leader arms and add the correction to the dataset (DAgger). The repository has the configs, scripts and guides, plus an experimental two-arm version of HIL-SERL.
 
 <img src="assets/learning-loop.svg" alt="Record, filter, train, run and correct, then train again" width="100%">
 
 ### [SmolVLA + RLT](https://github.com/wolflenssens-tech/smolvla-RL)
 
-A robot that practises. A small network on top of a trained model learns from every run: I press success or fail, and it adjusts.
+Online RL on top of a frozen SmolVLA, based on the paper [RL Token](https://arxiv.org/abs/2604.23073).
 
-<a href="https://github.com/wolflenssens-tech/smolvla-RL"><img src="assets/rlt-critic-actor.svg" alt="Example: the robot tries grasping higher, as planned and lower. A person judges the runs, the critic rates lower grasps best, and the actor starts to grasp lower on purpose" width="100%"></a>
+<a href="https://github.com/wolflenssens-tech/smolvla-RL"><img src="assets/rlt-architecture.svg" alt="SmolVLA gets three RGB images and 12 joint positions. Its image tokens are encoded into one RL token, and it outputs an action chunk of 10 steps. The actor, an MLP trained with TD3, adds an edit of at most 5 degrees per joint" width="100%"></a>
 
-The method comes from the paper [RL Token](https://arxiv.org/abs/2604.23073). I built it for two arms. It is experimental, and the repository explains how it works step by step.
+A transformer encoder compresses SmolVLA's image tokens into one vector, the RL token. An actor takes that token, the joint positions and SmolVLA's action chunk, and outputs an edit of at most 5 degrees per joint. Two critics are trained with it (TD3).
+
+The reward is sparse: 1 for a success and 0 for a fail, given by key press at the end of a run. The networks update between runs, while I reset the blocks. Corrections with the leader arms are used as targets for the edit.
+
+Status: it runs on the robot. I have not yet measured its success rate against plain SmolVLA.
 
 ### Models
 
-I publish new models all the time. [See the newest ones on Hugging Face](https://huggingface.co/models?author=wolfL&sort=created).
+My trained policies and datasets are on Hugging Face. [Newest models first](https://huggingface.co/models?author=wolfL&sort=created).
 
 ## For companies
 
 ### [Greencycl](https://github.com/wolflenssens-tech/Greencycl_robohouse)
 
-A robot arm that picks up bluewrap, the polypropylene wrapping used in hospitals. Greencycl recycles it and loads its machine by hand. I built this proof of concept during my internship at RoboHouse.
+Vision-guided picking of bluewrap (polypropylene hospital wrap) with a UR5e and a Robotiq gripper. Greencycl recycles this material and loads its machine by hand. I built this proof of concept during my internship at RoboHouse.
 
 <p align="center">
   <a href="https://github.com/wolflenssens-tech/Greencycl_robohouse"><img src="assets/greencycl-robot.jpg" alt="A UR5e robot arm grasps a green sheet of bluewrap from the floor, next to a table with two crates" width="100%"></a>
@@ -49,8 +53,8 @@ A robot arm that picks up bluewrap, the polypropylene wrapping used in hospitals
   <sub>The test setup at RoboHouse.</sub>
 </p>
 
-I trained the vision model on 143 photos that I labelled myself. It looks for a fold the gripper can hold.
+A YOLO model with oriented bounding boxes detects graspable folds. I trained it on 143 images that I labelled myself. The box centre and the RealSense D455 depth give the grasp position, and the box angle sets the wrist rotation. An AprilTag calibration maps camera coordinates to the robot frame. The UR5e receives one target at a time over XML-RPC.
 
 <img src="assets/greencycl-steps.jpg" alt="Four steps: a RealSense camera looks, YOLO detects a fold, the software finds position, height and angle, and a UR5e picks up the bluewrap" width="100%">
 
-In its best minute, the robot picked up 8 bluewraps on its own.
+Peak result: 8 autonomous picks in one minute.
